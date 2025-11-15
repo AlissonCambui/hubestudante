@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub do Estudante de Direito</title>
+    <!-- Carregando o TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilo customizado para a fonte Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Scrollbar customizada (para um visual mais limpo) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d3748; /* gray-800 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a5568; /* gray-600 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #718096; /* gray-500 */
+        }
+        /* Esconde o input[type=date] nativo */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            display: none;
+            -webkit-appearance: none;
+        }
+    </style>
+</head>
+<body class="bg-neutral-900 text-neutral-100 flex h-screen overflow-hidden">
+
+    <!-- ===== BARRA LATERAL (Sidebar) ===== -->
+    <aside class="w-64 bg-neutral-950 p-6 flex flex-col flex-shrink-0 border-r border-neutral-800 hidden md:flex">
+        <h1 class="text-2xl font-bold text-blue-400 mb-8">
+            Hub de Direito
+        </h1>
+        
+        <nav class="flex flex-col space-y-2">
+            <!-- Os links da navegação chamam a função showPage() -->
+            <a href="#" class="nav-link active-link" data-page="page-dashboard">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2.5a.5.5 0 01.5-.5h3a.5.5 0 01.5.5V17a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" /></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="page-vade-mecum">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" viewBox="0 0 20 20" fill="currentColor"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 005.5 16c1.255 0 2.443-.29 3.5-.804V4.804zM14.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 0014.5 16c1.255 0 2.443-.29 3.5-.804v-10A7.968 7.968 0 0014.5 4z" /></svg>
+                Vade Mecum
+            </a>
+            <a href="#" class="nav-link" data-page="page-prazos">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" /></svg>
+                Gestor de Prazos
+            </a>
+            <a href="#" class="nav-link" data-page="page-glossario">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>
+                Glossário Jurídico
+            </a>
+            <a href="#" class="nav-link" data-page="page-casos">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.496 2.132a1 1 0 00-1.032 0 11.97 11.97 0 00-3.32.74 1 1 0 00-.606.918 10.02 10.02 0 002.32 6.542 1 1 0 00.82.466h3.444a1 1 0 00.82-.466 10.02 10.02 0 002.32-6.542 1 1 0 00-.606-.918 11.97 11.97 0 00-3.32-.74zM9 11a1 1 0 100 2h2a1 1 0 100-2H9z" clip-rule="evenodd" /><path d="M3 12a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" /></svg>
+                Gestor de Casos
+            </a>
+            <a href="#" class="nav-link" data-page="page-ferramentas">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c.38-1.56-1.6-2.6-2.49-1.47C8.1 2.8 7.2 3.8 7.2 4.8s.9 2 1.8 2.9c.9.9 2 1.8 2.9 1.8s2.1-.9 2.9-1.8c1.1-1 .16-2.86-1.4-2.53zM10 5.7c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3 1.3.6 1.3 1.3-.6 1.3-1.3 1.3z" clip-rule="evenodd" /><path fill-rule="evenodd" d="M12.29 6.89c-2.09 2.09-5.5 2.09-7.59 0-2.09-2.09-2.09-5.5 0-7.59 2.09-2.09 5.5-2.09 7.59 0 2.09 2.09 2.09 5.5 0 7.59zM11.5 4.4c.8.8.8 2.1 0 2.9-.8.8-2.1.8-2.9 0-.8-.8-.8-2.1 0-2.9.8-.8 2.1-.8 2.9 0z" clip-rule="evenodd" /><path fill-rule="evenodd" d="M10 3.17c.38-1.56-1.6-2.6-2.49-1.47C6.6 2.8 5.7 3.8 5.7 4.8s.9 2 1.8 2.9c.9.9 2 1.8 2.9 1.8s2.1-.9 2.9-1.8c1.1-1 .16-2.86-1.4-2.53z" clip-rule="evenodd" /></svg>
+                Ferramentas Acadêmicas
+            </a>
+        </nav>
+        
+        <div class="mt-auto text-center">
+            <p class="text-xs text-neutral-500">&copy; 2025 - Projeto desenvolvido para você.</p>
+        </div>
+    </aside>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-10">
+        
+        <!-- ===== 1. PÁGINA: DASHBOARD (Resumo) ===== -->
+        <div id="page-dashboard" class="content-page">
+            <h2 class="text-3xl font-bold mb-6">Seu Dashboard</h2>
+            <p class="text-lg text-neutral-300 mb-8">Bem-vindo ao seu painel de controle de estudos jurídicos.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card Próximo Prazo -->
+                <div class="bg-neutral-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-sm font-medium text-neutral-400 uppercase tracking-wider">Próximo Prazo</h3>
+                    <div id="dashboard-proximo-prazo" class="mt-3">
+                        <p class="text-2xl font-semibold text-blue-300">Nenhum prazo cadastrado</p>
+                        <p class="text-neutral-400"></p>
+                    </div>
+                </div>
+                
+                <!-- Card Último Artigo Salvo -->
+                <div class="bg-neutral-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-sm font-medium text-neutral-400 uppercase tracking-wider">Último Artigo Salvo</h3>
+                    <div id="dashboard-ultimo-artigo" class="mt-3">
+                        <p class="text-2xl font-semibold text-green-300">Nenhum artigo salvo</p>
+                        <p class="text-neutral-400"></p>
+                    </div>
+                </div>
+                
+                <!-- Card Metas de Estudo -->
+                <div class="bg-neutral-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-sm font-medium text-neutral-400 uppercase tracking-wider mb-3">Metas de Estudo</h3>
+                    <form id="form-meta-dashboard" class="flex gap-2 mb-4">
+                        <input type="text" id="input-meta-dashboard" placeholder="Nova meta rápida..." class="flex-1 bg-neutral-700 border border-neutral-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold p-2 rounded-lg transition-colors duration-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </form>
+                    <div id="lista-metas-dashboard" class="space-y-2 max-h-32 overflow-y-auto">
+                        <!-- Metas serão injetadas aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 2. PÁGINA: VADE MECUM PESSOAL ===== -->
+        <div id="page-vade-mecum" class="content-page hidden">
+            <h2 class="text-3xl font-bold mb-6">Vade Mecum Pessoal</h2>
+            
+            <!-- Links Diretos para Códigos -->
+            <div class="mb-10">
+                <h3 class="text-xl font-semibold mb-4 text-neutral-300">Principais Códigos (Links Diretos)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Constituição (CF)</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Cód. Civil (CC)</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Cód. Proc. Civil (CPC)</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Cód. Penal (CP)</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Cód. Proc. Penal (CPP)</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">CLT</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Cód. Def. Consumidor (CDC)</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Cód. Tributário (CTN)</span>
+                    </a>
+                    <!-- NOVOS LINKS ADICIONADOS -->
+                    <a href="https://www.planalto.gov.br/ccivil_03/leis/l8069.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Estatuto da Criança (ECA)</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/leis/l9503.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Cód. de Trânsito (CTB)</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/leis/l10741.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Estatuto do Idoso</span>
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/_ato2021-2024/2021/lei/l14133.htm" target="_blank" class="bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg shadow transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span class="font-medium text-sm">Lei de Licitações (Nova)</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Vade Mecum Online (Pesquisa) - MOVIDO PARA CÁ -->
+            <div class="mb-10">
+                <h3 class="text-xl font-semibold mb-4 text-neutral-300">Vade Mecum Online (Pesquisa)</h3>
+                <div class="bg-neutral-800 p-6 rounded-xl shadow-lg">
+                    <p class="text-neutral-400 mb-4">Não encontrou nos links acima? Busque aqui por *qualquer* lei, decreto, súmula ou regimento.</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="pesquisa-rapida-input-vade" class="flex-1 w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: Lei 8.666, Súmula 473 STF, Regimento Interno STJ...">
+                        <button id="btn-pesquisa-rapida-vade" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção de Artigos Pessoais -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-neutral-300">Seus Artigos Salvos</h3>
+                <!-- Formulário de Adição -->
+                <form id="form-vade-mecum" class="bg-neutral-800 p-6 rounded-xl shadow-lg mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="vade-artigo" placeholder="Artigo (ex: Art. 5 CF)" class="bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        <textarea id="vade-descricao" placeholder="Descrição ou Lembrete..." rows="3" class="md:col-span-2 bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                    </div>
+                    <button type="submit" class="mt-4 w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                        Salvar Artigo
+                    </button>
+                </form>
+                
+                <!-- Barra de Filtro -->
+                <div class="mb-4">
+                    <input type="text" id="vade-filtro" placeholder="Filtrar seus artigos salvos..." class="w-full bg-neutral-800 border border-neutral-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                
+                <!-- Lista de Artigos Salvos -->
+                <div id="lista-vade-mecum" class="space-y-4">
+                    <!-- Itens serão injetados aqui pelo JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 3. PÁGINA: GESTOR DE PRAZOS ===== -->
+        <div id="page-prazos" class="content-page hidden">
+            <h2 class="text-3xl font-bold mb-6">Gestor de Prazos</h2>
+            
+            <!-- Formulário de Adição -->
+            <form id="form-prazo" class="bg-neutral-800 p-6 rounded-xl shadow-lg mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" id="prazo-nome" placeholder="Nome do Prazo (ex: Entrega de TCC)" class="bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <!-- Input de Data customizado -->
+                    <div class="relative">
+                        <input type="date" id="prazo-data" class="bg-neutral-700 border border-neutral-600 rounded-lg p-3 w-full focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                    Salvar Prazo
+                </button>
+            </form>
+            
+            <!-- Lista de Prazos -->
+            <div id="lista-prazos" class="space-y-4">
+                <!-- Itens serão injetados aqui pelo JavaScript -->
+            </div>
+        </div>
+        
+        <!-- ===== 4. PÁGINA: GLOSSÁRIO ===== -->
+        <div id="page-glossario" class="content-page hidden">
+            <h2 class="text-3xl font-bold mb-6">Glossário Jurídico Pessoal</h2>
+            
+            <!-- Formulário de Adição -->
+            <form id="form-glossario" class="bg-neutral-800 p-6 rounded-xl shadow-lg mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" id="glossario-termo" placeholder="Termo Jurídico" class="bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <textarea id="glossario-definicao" placeholder="Definição..." rows="3" class="md:col-span-2 bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                </div>
+                <button type="submit" class="mt-4 w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                    Salvar Termo
+                </button>
+            </form>
+            
+            <!-- Barra de Filtro (ADICIONADO) -->
+            <div class="mb-4">
+                <input type="text" id="glossario-filtro" placeholder="Filtrar seu glossário..." class="w-full bg-neutral-800 border border-neutral-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            
+            <!-- Lista de Termos -->
+            <div id="lista-glossario" class="space-y-4">
+                <!-- Itens serão injetados aqui pelo JavaScript -->
+            </div>
+        </div>
+        
+        <!-- ===== 5. PÁGINA: GESTOR DE CASOS ===== -->
+        <div id="page-casos" class="content-page hidden">
+            <h2 class="text-3xl font-bold mb-6">Gestor de Casos (Fichamento)</h2>
+            
+            <!-- Formulário de Adição (MODIFICADO) -->
+            <form id="form-casos" class="bg-neutral-800 p-6 rounded-xl shadow-lg mb-8">
+                <div class="space-y-4">
+                    <input type="text" id="caso-nome" placeholder="Nome do Caso (ex: RE 898.060)" class="w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <!-- CAMPO DE LINK ADICIONADO -->
+                    <input type="url" id="caso-link" placeholder="Link para o caso (https://...)" class="w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    
+                    <input type="text" id="caso-partes" placeholder="Partes (ex: Autor vs. Réu)" class="w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <textarea id="caso-fatos" placeholder="Fatos Resumidos..." rows="3" class="w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    <textarea id="caso-controversia" placeholder="Controvérsia (O que foi discutido?)" rows="2" class="w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    <textarea id="caso-decisao" placeholder="Decisão (O que o tribunal decidiu?)" rows="2" class="w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    <textarea id="caso-ratio" placeholder="Ratio Decidendi (O porquê da decisão)" rows="3" class="w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <button type="submit" class="mt-4 w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                    Salvar Caso
+                </button>
+            </form>
+            
+            <!-- Barra de Filtro (ADICIONADO) -->
+            <div class="mb-4">
+                <input type="text" id="casos-filtro" placeholder="Filtrar seus casos salvos..." class="w-full bg-neutral-800 border border-neutral-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            
+            <!-- Lista de Casos -->
+            <div id="lista-casos" class="space-y-4">
+                <!-- Itens serão injetados aqui pelo JavaScript -->
+            </div>
+        </div>
+        
+        <!-- ===== 6. PÁGINA: FERRAMENTAS ACADÊMICAS ===== -->
+        <div id="page-ferramentas" class="content-page hidden">
+            <h2 class="text-3xl font-bold mb-6">Ferramentas Acadêmicas</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Card Formatador ABNT -->
+                <div class="bg-neutral-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4">Formatador ABNT (Simulado)</h3>
+                    <p class="text-neutral-400 mb-4">Cole seu texto aqui para uma formatação rápida (ex: adicionar referências simuladas).</p>
+                    <textarea id="abnt-input" rows="8" class="w-full bg-neutral-700 border border-neutral-600 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Cole seu parágrafo aqui..."></textarea>
+                    <button id="btn-formatar-abnt" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200">
+                        Formatar
+                    </button>
+                </div>
+                
+                <!-- Card Pesquisa Rápida de Legislação (REMOVIDO) -->
+                
+            </div>
+        </div>
+
+        <!-- ===== 6. PÁGINA: FINANCEIRO (REMOVIDO) ===== -->
+        
+
+    </main>
+
+    <!-- ===== Navegação Mobile (Barra Inferior) ===== -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-neutral-950 border-t border-neutral-800 flex justify-around p-2">
+        <a href="#" class="nav-link-mobile active-link" data-page="page-dashboard">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2.5a.5.5 0 01.5-.5h3a.5.5 0 01.5.5V17a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" /></svg>
+        </a>
+        <a href="#" class="nav-link-mobile" data-page="page-vade-mecum">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 005.5 16c1.255 0 2.443-.29 3.5-.804V4.804zM14.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 0014.5 16c1.255 0 2.443-.29 3.5-.804v-10A7.968 7.968 0 0014.5 4z" /></svg>
+        </a>
+        <a href="#" class="nav-link-mobile" data-page="page-prazos">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" /></svg>
+        </a>
+        <a href="#" class="nav-link-mobile" data-page="page-glossario">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>
+        </a>
+        <a href="#" class="nav-link-mobile" data-page="page-casos">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.496 2.132a1 1 0 00-1.032 0 11.97 11.97 0 00-3.32.74 1 1 0 00-.606.918 10.02 10.02 0 002.32 6.542 1 1 0 00.82.466h3.444a1 1 0 00.82-.466 10.02 10.02 0 002.32-6.542 1 1 0 00-.606-.918 11.97 11.97 0 00-3.32-.74zM9 11a1 1 0 100 2h2a1 1 0 100-2H9z" clip-rule="evenodd" /><path d="M3 12a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" /></svg>
+        </a>
+        <a href="#" class="nav-link-mobile" data-page="page-ferramentas">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3.055A9.001 9.001 0 1020 12v1a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4a1 1 0 011-1h1a7.001 7.001 0 00-12.218-4.945 1 1 0 11-1.42 1.42A9.001 9.001 0 0111 3.055zM12 5a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V6a1 1 0 011-1h4z" /></svg>
+        </a>
+    </nav>
+    
+    <!-- ===== Modal de Notificação ===== -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-neutral-800 rounded-xl p-6 shadow-lg max-w-sm w-full text-center">
+            <p id="modal-message" class="text-lg mb-4"></p>
+            <button id="modal-close" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+
+    <script type="module">
+        // ----- ESTADO DA APLICAÇÃO E BANCO DE DADOS (LocalStorage) -----
+        
+        // Objeto principal que armazena os dados
+        let db = {
+            vadeMecum: [],
+            prazos: [],
+            glossario: [],
+            casos: [],
+            metas: []
+        };
+        
+        // Chave única para o localStorage
+        const DB_KEY = 'hubDireitoDB';
+        
+        // Função para carregar dados do localStorage
+        function loadData() {
+            const data = localStorage.getItem(DB_KEY);
+            if (data) {
+                db = JSON.parse(data);
+            }
+        }
+        
+        // Função para salvar dados no localStorage
+        function saveData() {
+            localStorage.setItem(DB_KEY, JSON.stringify(db));
+        }
+
+        // ----- NAVEGAÇÃO -----
+        
+        const contentPages = document.querySelectorAll('.content-page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navLinksMobile = document.querySelectorAll('.nav-link-mobile');
+        
+        // Estilos CSS para os links ativos e inativos
+        const activeLinkClasses = ['active-link'];
+        const inactiveLinkClasses = ['inactive-link'];
+        
+        function showPage(pageId) {
+            // Esconde todas as páginas
+            contentPages.forEach(page => page.classList.add('hidden'));
+            
+            // Mostra a página solicitada
+            const pageToShow = document.getElementById(pageId);
+            if (pageToShow) {
+                pageToShow.classList.remove('hidden');
+            }
+            
+            // Atualiza o estado ativo dos links (Desktop)
+            navLinks.forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add(...activeLinkClasses);
+                    link.classList.remove(...inactiveLinkClasses);
+                } else {
+                    link.classList.remove(...activeLinkClasses);
+                    link.classList.add(...inactiveLinkClasses);
+                }
+            });
+            
+            // Atualiza o estado ativo dos links (Mobile)
+            navLinksMobile.forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add(...activeLinkClasses);
+                    link.classList.remove(...inactiveLinkClasses);
+                } else {
+                    link.classList.remove(...activeLinkClasses);
+                    link.classList.add(...inactiveLinkClasses);
+                }
+            });
+            
+            // Se for a página do dashboard, atualiza os resumos
+            if (pageId === 'page-dashboard') {
+                renderDashboardSummary();
+            }
+        }
+        
+        // Adiciona eventos de clique aos links de navegação
+        function initNavigation() {
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showPage(link.dataset.page);
+                });
+            });
+            navLinksMobile.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showPage(link.dataset.page);
+                });
+            });
+        }
+
+        // ----- MODAL DE NOTIFICAÇÃO -----
+        
+        const modal = document.getElementById('modal');
+        const modalMessage = document.getElementById('modal-message');
+        const modalClose = document.getElementById('modal-close');
+        
+        function showModal(message) {
+            modalMessage.textContent = message;
+            modal.classList.remove('hidden');
+        }
+        
+        modalClose.addEventListener('click', () => modal.classList.add('hidden'));
+
+        // ----- LÓGICA DO DASHBOARD (Resumo) -----
+        
+        const dashboardPrazo = document.getElementById('dashboard-proximo-prazo');
+        const dashboardArtigo = document.getElementById('dashboard-ultimo-artigo');
+        
+        function renderDashboardSummary() {
+            // Próximo Prazo
+            if (db.prazos.length > 0) {
+                // Ordena os prazos por data (mais próximos primeiro)
+                const prazosOrdenados = [...db.prazos].sort((a, b) => new Date(a.data) - new Date(b.data));
+                const proximo = prazosOrdenados[0];
+                dashboardPrazo.innerHTML = `
+                    <p class="text-2xl font-semibold text-blue-300">${proximo.nome}</p>
+                    <p class="text-neutral-400">${new Date(proximo.data).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+                `;
+            } else {
+                dashboardPrazo.innerHTML = `<p class="text-xl font-semibold text-neutral-400">Nenhum prazo cadastrado</p>`;
+            }
+            
+            // Último Artigo
+            if (db.vadeMecum.length > 0) {
+                const ultimo = db.vadeMecum[db.vadeMecum.length - 1];
+                dashboardArtigo.innerHTML = `
+                    <p class="text-2xl font-semibold text-green-300">${ultimo.artigo}</p>
+                    <p class="text-neutral-400 truncate">${ultimo.descricao}</p>
+                `;
+            } else {
+                dashboardArtigo.innerHTML = `<p class="text-xl font-semibold text-neutral-400">Nenhum artigo salvo</p>`;
+            }
+            
+            // Renderiza as metas
+            renderMetasDashboard();
+        }
+
+        // ----- LÓGICA DO VADE MECUM -----
+        
+        const formVadeMecum = document.getElementById('form-vade-mecum');
+        const inputVadeArtigo = document.getElementById('vade-artigo');
+        const inputVadeDescricao = document.getElementById('vade-descricao');
+        const listaVadeMecum = document.getElementById('lista-vade-mecum');
+        const vadeFiltro = document.getElementById('vade-filtro');
+        
+        function renderVadeMecum(filtro = '') {
+            listaVadeMecum.innerHTML = '';
+            
+            const filtroLowerCase = filtro.toLowerCase();
+            const itensFiltrados = db.vadeMecum.filter(item => {
+                return item.artigo.toLowerCase().includes(filtroLowerCase) || 
+                       item.descricao.toLowerCase().includes(filtroLowerCase);
+            });
+
+            if (itensFiltrados.length === 0) {
+                listaVadeMecum.innerHTML = `<p class="text-neutral-500 text-center">Nenhum artigo encontrado.</p>`;
+                return;
+            }
+            
+            itensFiltrados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-neutral-800 p-4 rounded-lg shadow flex justify-between items-center';
+                
+                let linkButton = '';
+                if (item.searchUrl) {
+                    linkButton = `
+                        <a href="${item.searchUrl}" target="_blank" title="Buscar online" class="btn-search-link text-blue-400 hover:text-blue-300 p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                        </a>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-semibold text-lg text-green-300 truncate">${item.artigo}</h4>
+                        <p class="text-neutral-300 truncate">${item.descricao}</p>
+                    </div>
+                    <div class="flex-shrink-0 flex items-center">
+                        ${linkButton}
+                        <button class="btn-delete text-red-400 hover:text-red-300 p-2" data-id="${item.id}" data-type="vadeMecum">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                    </div>
+                `;
+                listaVadeMecum.appendChild(card);
+            });
+        }
+        
+        formVadeMecum.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const artigoTexto = inputVadeArtigo.value;
+            const descricaoTexto = inputVadeDescricao.value;
+            
+            // Cria a URL de busca no Planalto
+            const searchQuery = encodeURIComponent(`${artigoTexto} site:planalto.gov.br`);
+            const searchUrl = `https://www.google.com/search?q=${searchQuery}`;
+            
+            const newItem = {
+                id: Date.now(),
+                artigo: artigoTexto,
+                descricao: descricaoTexto,
+                searchUrl: searchUrl // Adiciona a URL ao objeto
+            };
+            db.vadeMecum.push(newItem);
+            saveData();
+            renderVadeMecum(vadeFiltro.value); // Re-renderiza mantendo o filtro
+            formVadeMecum.reset();
+        });
+        
+        vadeFiltro.addEventListener('keyup', () => {
+            renderVadeMecum(vadeFiltro.value);
+        });
+
+        // ----- LÓGICA DE PRAZOS -----
+        
+        const formPrazo = document.getElementById('form-prazo');
+        const inputPrazoNome = document.getElementById('prazo-nome');
+        const inputPrazoData = document.getElementById('prazo-data');
+        const listaPrazos = document.getElementById('lista-prazos');
+        
+        function renderPrazos() {
+            listaPrazos.innerHTML = '';
+            if (db.prazos.length === 0) {
+                listaPrazos.innerHTML = `<p class="text-neutral-500 text-center">Nenhum prazo cadastrado.</p>`;
+                return;
+            }
+            // Ordena por data
+            const prazosOrdenados = [...db.prazos].sort((a, b) => new Date(a.data) - new Date(b.data));
+            
+            prazosOrdenados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-neutral-800 p-4 rounded-lg shadow flex justify-between items-center';
+                const dataFormatada = new Date(item.data).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+                card.innerHTML = `
+                    <div>
+                        <h4 class="font-semibold text-lg text-blue-300">${item.nome}</h4>
+                        <p class="text-neutral-300">Data de Entrega: ${dataFormatada}</p>
+                    </div>
+                    <button class="btn-delete text-red-400 hover:text-red-300" data-id="${item.id}" data-type="prazos">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                `;
+                listaPrazos.appendChild(card);
+            });
+        }
+        
+        formPrazo.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                nome: inputPrazoNome.value,
+                data: inputPrazoData.value
+            };
+            db.prazos.push(newItem);
+            saveData();
+            renderPrazos();
+            formPrazo.reset();
+        });
+
+        // ----- LÓGICA DO GLOSSÁRIO -----
+        
+        const formGlossario = document.getElementById('form-glossario');
+        const inputGlossarioTermo = document.getElementById('glossario-termo');
+        const inputGlossarioDefinicao = document.getElementById('glossario-definicao');
+        const listaGlossario = document.getElementById('lista-glossario');
+        const glossarioFiltro = document.getElementById('glossario-filtro'); // NOVO
+        
+        function renderGlossario(filtro = '') { // MODIFICADO
+            listaGlossario.innerHTML = '';
+            
+            const filtroLowerCase = filtro.toLowerCase();
+            const itensFiltrados = db.glossario.filter(item => { // LÓGICA DE FILTRO ADICIONADA
+                return item.termo.toLowerCase().includes(filtroLowerCase) || 
+                       item.definicao.toLowerCase().includes(filtroLowerCase);
+            });
+
+            if (itensFiltrados.length === 0) { // MODIFICADO
+                listaGlossario.innerHTML = `<p class="text-neutral-500 text-center">Nenhum termo encontrado.</p>`;
+                return;
+            }
+            
+            itensFiltrados.forEach(item => { // MODIFICADO
+                const card = document.createElement('div');
+                card.className = 'bg-neutral-800 p-4 rounded-lg shadow';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-semibold text-lg text-yellow-300">${item.termo}</h4>
+                        <button class="btn-delete text-red-400 hover:text-red-300" data-id="${item.id}" data-type="glossario">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                    </div>
+                    <p class="text-neutral-300" style="white-space: pre-wrap;">${item.definicao}</p>
+                `;
+                listaGlossario.appendChild(card);
+            });
+        }
+        
+        formGlossario.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                termo: inputGlossarioTermo.value,
+                definicao: inputGlossarioDefinicao.value
+            };
+            db.glossario.push(newItem);
+            saveData();
+            renderGlossario(glossarioFiltro.value); // MODIFICADO
+            formGlossario.reset();
+        });
+        
+        glossarioFiltro.addEventListener('keyup', () => { // NOVO
+            renderGlossario(glossarioFiltro.value);
+        });
+        
+        // ----- LÓGICA DO GESTOR DE CASOS -----
+        
+        const formCasos = document.getElementById('form-casos');
+        // Inputs antigos (serão substituídos)
+        // const inputCasoNome = document.getElementById('caso-nome');
+        // const inputCasoResumo = document.getElementById('caso-resumo');
+        
+        // Novos inputs para fichamento (MODIFICADO)
+        const inputCasoNome = document.getElementById('caso-nome');
+        const inputCasoPartes = document.getElementById('caso-partes');
+        const inputCasoFatos = document.getElementById('caso-fatos');
+        const inputCasoControversia = document.getElementById('caso-controversia');
+        const inputCasoDecisao = document.getElementById('caso-decisao');
+        const inputCasoRatio = document.getElementById('caso-ratio');
+        const inputCasoLink = document.getElementById('caso-link'); // NOVO
+        
+        const listaCasos = document.getElementById('lista-casos');
+        const casosFiltro = document.getElementById('casos-filtro'); // NOVO
+        
+        function renderCasos(filtro = '') { // MODIFICADO
+            listaCasos.innerHTML = '';
+            
+            const filtroLowerCase = filtro.toLowerCase();
+            const itensFiltrados = db.casos.filter(item => { // LÓGICA DE FILTRO ADICIONADA
+                // Filtra por nome, partes, fatos, etc.
+                return (item.nome && item.nome.toLowerCase().includes(filtroLowerCase)) ||
+                       (item.partes && item.partes.toLowerCase().includes(filtroLowerCase)) ||
+                       (item.fatos && item.fatos.toLowerCase().includes(filtroLowerCase)) ||
+                       (item.link && item.link.toLowerCase().includes(filtroLowerCase)) || // FILTRA PELO LINK
+                       (item.decisao && item.decisao.toLowerCase().includes(filtroLowerCase));
+            });
+            
+            if (itensFiltrados.length === 0) { // MODIFICADO
+                listaCasos.innerHTML = `<p class="text-neutral-500 text-center">Nenhum caso encontrado.</p>`;
+                return;
+            }
+            
+            itensFiltrados.forEach(item => { // MODIFICADO
+                const card = document.createElement('div');
+                card.className = 'bg-neutral-800 p-6 rounded-lg shadow'; // Aumentei o padding
+                
+                // Função auxiliar para renderizar uma seção se ela existir
+                const renderSection = (title, content) => {
+                    if (content && content.trim() !== '') {
+                        // Escapa HTML para segurança simples
+                        const escapedContent = content.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                        return `
+                            <div class="mt-4">
+                                <h5 class="font-semibold text-sm text-neutral-400 uppercase tracking-wider">${title}</h5>
+                                <p class="text-neutral-300" style="white-space: pre-wrap;">${escapedContent}</p>
+                            </div>
+                        `;
+                    }
+                    return '';
+                };
+                
+                // LÓGICA PARA ADICIONAR BOTÃO DE LINK (NOVO)
+                let linkButton = '';
+                if (item.link && item.link.startsWith('http')) {
+                    linkButton = `
+                        <a href="${item.link}" target="_blank" title="Ver caso online" class="btn-link-caso text-blue-400 hover:text-blue-300 p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                        </a>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-semibold text-lg text-purple-300">${item.nome.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</h4>
+                        <div class="flex-shrink-0 flex items-center">
+                            ${linkButton} <!-- BOTÃO DE LINK INSERIDO AQUI -->
+                            <button class="btn-delete text-red-400 hover:text-red-300 p-2" data-id="${item.id}" data-type="casos">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                    ${renderSection('Partes', item.partes)}
+                    ${renderSection('Fatos', item.fatos)}
+                    ${renderSection('Controvérsia', item.controversia)}
+                    ${renderSection('Decisão', item.decisao)}
+                    ${renderSection('Ratio Decidendi', item.ratio)}
+                `;
+                listaCasos.appendChild(card);
+            });
+        }
+        
+        formCasos.addEventListener('submit', (e) => { // MODIFICADO
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                nome: inputCasoNome.value,
+                partes: inputCasoPartes.value,
+                fatos: inputCasoFatos.value,
+                controversia: inputCasoControversia.value,
+                decisao: inputCasoDecisao.value,
+                ratio: inputCasoRatio.value,
+                link: inputCasoLink.value // SALVA O LINK
+            };
+            db.casos.push(newItem);
+            saveData();
+            renderCasos(casosFiltro.value); // MODIFICADO
+            formCasos.reset();
+        });
+        
+        casosFiltro.addEventListener('keyup', () => { // NOVO
+            renderCasos(casosFiltro.value);
+        });
+        
+        // ----- LÓGICA DAS METAS (Dashboard) -----
+        
+        const formMetaDashboard = document.getElementById('form-meta-dashboard');
+        const inputMetaDashboard = document.getElementById('input-meta-dashboard');
+        const listaMetasDashboard = document.getElementById('lista-metas-dashboard');
+
+        function renderMetasDashboard() {
+            listaMetasDashboard.innerHTML = '';
+            const metasPendentes = db.metas.filter(m => !m.concluida);
+            
+            if (metasPendentes.length === 0) {
+                listaMetasDashboard.innerHTML = `<p class="text-neutral-500 text-center text-sm">Nenhuma meta pendente.</p>`;
+                return;
+            }
+            
+            metasPendentes.forEach(item => {
+                const metaEl = document.createElement('div');
+                metaEl.className = 'flex items-center justify-between bg-neutral-700 p-2 rounded-lg';
+                metaEl.innerHTML = `
+                    <span class="text-sm">${item.texto}</span>
+                    <div class="flex-shrink-0">
+                        <button class="btn-complete-meta text-green-400 hover:text-green-300 p-1" data-id="${item.id}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                        </button>
+                        <button class="btn-delete text-red-400 hover:text-red-300 p-1" data-id="${item.id}" data-type="metas">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </div>
+                `;
+                listaMetasDashboard.appendChild(metaEl);
+            });
+        }
+        
+        formMetaDashboard.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const textoMeta = inputMetaDashboard.value;
+            if (textoMeta.trim() === '') return;
+            
+            const newItem = {
+                id: Date.now(),
+                texto: textoMeta,
+                concluida: false
+            };
+            db.metas.push(newItem);
+            saveData();
+            renderMetasDashboard();
+            inputMetaDashboard.value = '';
+        });
+
+        // ----- LÓGICA DAS FERRAMENTAS (Simulação) -----
+        
+        document.getElementById('btn-formatar-abnt').addEventListener('click', () => {
+            const input = document.getElementById('abnt-input');
+            if(input.value.trim() === '') {
+                showModal('Por favor, insira um texto para formatar.');
+                return;
+            }
+            // Simulação
+            input.value += '\n\n(AUTOR, 2025, p. 1).';
+            showModal('Texto formatado com uma citação de exemplo!');
+        });
+        
+        // Bloco de código removido que causava o erro
+        /*
+        document.getElementById('btn-verificar-ia').addEventListener('click', () => {
+            const input = document.getElementById('ia-input');
+            if(input.value.trim() === '') {
+                showModal('Por favor, insira um texto para verificar.');
+                return;
+            }
+            // Simulação
+            const score = Math.floor(Math.random() * 30) + 70; // Pontuação entre 70-100%
+            showModal(`Verificação concluída. ${score}% de chance de ser conteúdo original.`);
+        });
+        */
+        
+        // ----- LÓGICA DA PESQUISA RÁPIDA DE LEGISLAÇÃO -----
+        
+        document.getElementById('btn-pesquisa-rapida-vade').addEventListener('click', () => {
+            const input = document.getElementById('pesquisa-rapida-input-vade');
+            const termo = input.value.trim();
+            if (termo === '') {
+                showModal('Por favor, digite um termo para pesquisar.');
+                return;
+            }
+            
+            const searchQuery = encodeURIComponent(`${termo} site:planalto.gov.br`);
+            const searchUrl = `https://www.google.com/search?q=${searchQuery}`;
+            
+            window.open(searchUrl, '_blank');
+            input.value = '';
+        });
+
+        // ----- FUNÇÃO GERAL DE DELETAR -----
+        
+        document.body.addEventListener('click', function(e) {
+            // Verifica se o clique foi em um botão de deletar
+            const target = e.target.closest('.btn-delete');
+            if (target) {
+                const id = parseInt(target.dataset.id);
+                const type = target.dataset.type;
+                
+                if (db[type]) {
+                    // Remove o item do array
+                    db[type] = db[type].filter(item => item.id !== id);
+                    saveData();
+                    
+                    // Re-renderiza a lista específica
+                    switch (type) {
+                        case 'vadeMecum': renderVadeMecum(vadeFiltro.value); break;
+                        case 'prazos': renderPrazos(); break;
+                        case 'glossario': renderGlossario(glossarioFiltro.value); break; // MODIFICADO
+                        case 'casos': renderCasos(casosFiltro.value); break; // MODIFICADO
+                        case 'metas': renderMetasDashboard(); break;
+                    }
+                    
+                    // Atualiza o dashboard se estiver visível
+                    if (document.getElementById('page-dashboard').classList.contains('hidden') === false) {
+                        renderDashboardSummary();
+                    }
+                }
+            }
+        });
+
+        // ----- FUNÇÃO GERAL DE COMPLETAR META -----
+        
+        document.body.addEventListener('click', function(e) {
+            const target = e.target.closest('.btn-complete-meta');
+            if (target) {
+                const id = parseInt(target.dataset.id);
+                const metaIndex = db.metas.findIndex(m => m.id === id);
+                if (metaIndex > -1) {
+                    db.metas[metaIndex].concluida = true;
+                    saveData();
+                    renderMetasDashboard();
+                }
+            }
+        });
+
+        // ----- INICIALIZAÇÃO DA APLICAÇÃO -----
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            initNavigation();
+            
+            // Renderiza todas as listas (para popular os dados na inicialização)
+            renderVadeMecum();
+            renderPrazos();
+            renderGlossario(); // Chamada inicial sem filtro
+            renderCasos(); // Chamada inicial sem filtro
+            
+            // Mostra o dashboard como página inicial
+            showPage('page-dashboard');
+        });
+        
+    </script>
+    
+    <!-- Classes de estilo dinâmico para o Tailwind (links de navegação) -->
+    <style>
+        .active-link {
+            @apply bg-neutral-800 text-blue-400 font-semibold;
+        }
+        .nav-link, .nav-link-mobile {
+            @apply flex items-center p-3 rounded-lg text-neutral-400 transition-colors duration-200;
+        }
+        .nav-link:hover, .nav-link-mobile:hover {
+            @apply bg-neutral-800 text-neutral-200;
+        }
+        .nav-link-mobile {
+             @apply p-3;
+        }
+        .nav-link-mobile.active-link {
+            @apply text-blue-400 bg-transparent;
+        }
+        .inactive-link {
+            /* Classe placeholder, o estilo padrão já é o inativo */
+        }
+    </style>
+</body>
+</html>
